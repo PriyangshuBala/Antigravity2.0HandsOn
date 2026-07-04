@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------
+   1. Standard CSS Variables & Theme Definitions
+   ---------------------------------------------------- */
+:root, .light {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  
+  --card: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(15, 23, 42, 0.08);
+  
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  
+  --accent: #4f46e5;
+  --accent-foreground: #ffffff;
+  
+  /* Neon Colors */
+  --neon-cyan: #06b6d4;
+  --neon-pink: #ec4899;
+  --neon-purple: #8b5cf6;
+  --neon-emerald: #10b981;
+  --neon-gold: #f59e0b;
+  
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+  --glass-blur: 16px;
+  
+  /* Custom glow shadows */
+  --glow-cyan: 0 0 15px rgba(6, 182, 212, 0.35);
+  --glow-pink: 0 0 15px rgba(236, 72, 153, 0.35);
+  --glow-purple: 0 0 15px rgba(139, 92, 246, 0.35);
+  
+  /* Grid pattern */
+  --grid-color: rgba(15, 23, 42, 0.04);
+}
+
+.dark {
+  --background: #030712;
+  --foreground: #f9fafb;
+  
+  --card: rgba(17, 24, 39, 0.7);
+  --card-border: rgba(255, 255, 255, 0.08);
+  
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
+  
+  --accent: #6366f1;
+  --accent-foreground: #ffffff;
+  
+  /* Neon Colors (brighter for dark mode) */
+  --neon-cyan: #00f2fe;
+  --neon-pink: #ff007f;
+  --neon-purple: #a855f7;
+  --neon-emerald: #00ff87;
+  --neon-gold: #fbbf24;
+  
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(10, 15, 30, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --glass-blur: 20px;
+  
+  /* Custom glow shadows */
+  --glow-cyan: 0 0 20px rgba(0, 242, 254, 0.5), 0 0 40px rgba(0, 242, 254, 0.2);
+  --glow-pink: 0 0 20px rgba(255, 0, 127, 0.5), 0 0 40px rgba(255, 0, 127, 0.2);
+  --glow-purple: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.2);
+  
+  /* Grid pattern */
+  --grid-color: rgba(255, 255, 255, 0.03);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-purple: var(--neon-purple);
+  --color-neon-emerald: var(--neon-emerald);
+  --color-neon-gold: var(--neon-gold);
+  
+  --animate-neon-pulse: neon-pulse 3s ease-in-out infinite alternate;
+  --animate-glow-flow: glow-flow 6s linear infinite;
+  --animate-shimmer: shimmer 2s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes neon-pulse {
+    0% {
+      box-shadow: 0 0 5px var(--neon-cyan), 0 0 10px rgba(0, 242, 254, 0.2);
+    }
+    100% {
+      box-shadow: 0 0 25px var(--neon-cyan), 0 0 50px rgba(0, 242, 254, 0.4);
+    }
+  }
+  @keyframes glow-flow {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* ----------------------------------------------------
+   2. Base Styles & Global Resets
+   ---------------------------------------------------- */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+/* Elegant Background Grid */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+  pointer-events: none;
+}
+
+/* Ambient background elements */
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  opacity: 0.15;
+  mix-blend-mode: plus-lighter;
+  z-index: -1;
+  pointer-events: none;
+  animation: float 10s ease-in-out infinite;
+}
+
+.dark .ambient-orb {
+  opacity: 0.25;
+}
+
+/* ----------------------------------------------------
+   3. Glassmorphism Utilities
+   ---------------------------------------------------- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), var(--glow-cyan);
+}
+
+.dark .glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), var(--glow-cyan);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: var(--foreground);
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ----------------------------------------------------
+   4. Neon Gradient Utilities
+   ---------------------------------------------------- */
+.text-neon-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.6), 0 0 20px rgba(0, 242, 254, 0.3);
+}
+
+.text-neon-glow-pink {
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.6), 0 0 20px rgba(255, 0, 127, 0.3);
+}
+
+.text-neon-glow-purple {
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.6), 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.bg-neon-gradient-1 {
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+}
+
+.bg-neon-gradient-2 {
+  background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-purple) 100%);
+}
+
+.bg-neon-gradient-3 {
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-emerald) 100%);
+}
+
+/* Flowing Border Gradient Effect */
+.neon-border-wrapper {
+  position: relative;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple), var(--neon-cyan));
+  background-size: 300% 100%;
+  animation: glow-flow 6s linear infinite;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.neon-border-content {
+  background: var(--background);
+  border-radius: 11px;
+  height: 100%;
+  width: 100%;
+}
+
+/* ----------------------------------------------------
+   5. Sleek Button Hover & Micro-animations
+   ---------------------------------------------------- */
+.btn-premium {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
+  border-radius: 9999px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-premium-primary {
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+  color: #ffffff;
+  box-shadow: var(--glow-cyan);
+}
+
+.btn-premium-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 242, 254, 0.5), 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+.btn-premium-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-premium-secondary {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--foreground);
+  backdrop-filter: blur(8px);
+}
+
+.btn-premium-secondary:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark .btn-premium-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Button Shimmer Effect */
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(100%);
+  transition: transform 0.8s ease;
+}
+
+/* Easing curve */
+.transition-premium {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
